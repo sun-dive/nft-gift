@@ -1,4 +1,4 @@
-// © BSV Association — Licensed under the Open BSV License Version 6 (see LICENSE).
+// © 2026 sun-dive — Apache License 2.0 (see LICENSE).
 /**
  * QR helpers for PHAR LAP: render text to a crisp inline-SVG QR code, and build a BSV payment URI.
  * Thin wrapper over the vendored Nayuki generator (qrcodegen.ts).
