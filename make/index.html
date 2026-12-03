@@ -913,13 +913,8 @@
   const showShare=link=>{ $("shareLink").value=link; $("shareOpen").href=link; $("shareOverlay").hidden=false;
     $("shareCopy").onclick=()=>{ $("shareLink").select(); try{ navigator.clipboard.writeText(link); }catch(_){ try{document.execCommand("copy");}catch(e){} } $("shareCopy").textContent="✓ Copied!"; setTimeout(()=>$("shareCopy").textContent="📋 Copy",1600); };
     $("shareSend").onclick=()=>{ if(navigator.share) navigator.share({title:"A card for you 🎁",url:link}).catch(()=>{}); else $("shareCopy").click(); }; };
-  // ✨ Immortalize = hand the card off to the wallet page, which mints it on-chain (owned by you)
-  const frontTitle=()=>{ const g=document.createElementNS(SVGNS,"g"); g.innerHTML=panels.front||active.innerHTML||"";
-    const t=g.querySelector("text"); const s=((t&&t.textContent)||"").trim().replace(/\s+/g," "); return s ? s.slice(0,60) : "A nft.gift card"; };
-  $("immortalizeBtn").onclick=()=>{ const doc=buildCardDoc();
-    try{ localStorage.setItem("nftGift.pendingCard", JSON.stringify({ title:frontTitle(), svg:doc, ts:Date.now() })); }
-    catch(_){ alert("This card is a little too big to immortalize on this device. Try trimming a photo and retry."); return; }
-    location.href="../immortalize/"; };
+  // ✨ Immortalize: coming soon
+  $("immortalizeBtn").onclick=()=>{ location.href="../coming-soon/"; };
   $("shareClose").onclick=()=>{ $("shareOverlay").hidden=true; };
   $("shareOverlay").onclick=e=>{ if(e.target===$("shareOverlay")) $("shareOverlay").hidden=true; };
 

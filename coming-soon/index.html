@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- nft.gift — © 2026 sun-dive — Licensed under the Business Source License 1.1 (see LICENSE). -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Immortal cards · coming soon · nft.gift</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='84'>🎁</text></svg>">
+<style>
+  :root{--paper:#efe4cd;--card:#fff7e6;--line:#e0d2b2;--ink:#2b2118;--dim:#8a7a5f;--coral:#ff5a5f;--gold:#f0a316;--mint:#2bb673;
+    --font:"Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif}
+  @media (prefers-color-scheme:dark){:root{--paper:#211b12;--card:#2b2418;--line:#4a3d28;--ink:#f6ecd8;--dim:#b6a483;--coral:#ff7a7e;--gold:#ffc24d;--mint:#4bd492}}
+  :root[data-theme="light"]{--paper:#efe4cd;--card:#fff7e6;--line:#e0d2b2;--ink:#2b2118;--dim:#8a7a5f;--coral:#ff5a5f;--gold:#f0a316;--mint:#2bb673}
+  :root[data-theme="dark"]{--paper:#211b12;--card:#2b2418;--line:#4a3d28;--ink:#f6ecd8;--dim:#b6a483;--coral:#ff7a7e;--gold:#ffc24d;--mint:#4bd492}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;
+    background-image:radial-gradient(color-mix(in srgb,var(--line) 70%,transparent) .9px,transparent .9px);background-size:22px 22px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,5vw,44px)}
+  .logo{font-weight:800;font-size:22px;text-decoration:none;color:inherit} .logo b{color:var(--coral)}
+  header nav a{text-decoration:none;color:#fff;font-weight:800;font-size:15px;padding:9px 16px;border-radius:12px;background:var(--coral);border:2px solid color-mix(in srgb,var(--coral) 60%,#000)}
+  main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:620px;margin:0 auto;padding:12px clamp(16px,5vw,44px) 64px}
+  .big{font-size:64px;line-height:1;animation:bob 3.5s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+  h1{font-size:clamp(32px,6vw,46px);margin:18px 0 4px;letter-spacing:-.02em}
+  .soon{color:var(--coral);font-size:22px;font-weight:800;margin:0 0 22px}
+  p{margin:0 0 12px} b{color:var(--ink)}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 20px;margin:6px 0 22px}
+  .cta{display:inline-flex;gap:9px;align-items:center;text-decoration:none;font-weight:800;font-size:18px;color:#fff;background:var(--coral);
+    border:2.5px solid color-mix(in srgb,var(--coral) 60%,#000);border-radius:16px;padding:14px 26px;box-shadow:0 5px 0 color-mix(in srgb,var(--coral) 55%,#000)}
+  .cta:hover{transform:translateY(-2px) rotate(-1.5deg)}
+  footer{width:100%;max-width:720px;margin:0 auto;padding:20px clamp(16px,5vw,44px) 40px;color:var(--dim);font-size:13.5px;border-top:2px dashed var(--line);text-align:center}
+  footer a{color:var(--dim)}
+  @media (prefers-reduced-motion:reduce){.big{animation:none}}
+</style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="../">🎁 nft<b>.gift</b></a>
+    <nav><a href="../make/">🖍️ Make a card</a></nav>
+  </header>
+  <main>
+    <div class="big">✨</div>
+    <h1>Immortal cards</h1>
+    <p class="soon">Coming soon...</p>
+    <div class="card">
+      <p>Soon you can make your card <b>immortal</b>: kept forever, truly <b>yours</b>, and sent as a private gift link.
+        A card that never ends up in the bin.</p>
+      <p style="margin:0">For now, your card is <b>free</b> to draw, download and share.</p>
+    </div>
+    <a class="cta" href="../make/">🖍️ Make a card →</a>
+  </main>
+  <footer>🌿 Owned, not claimed. · <a href="../">nft.gift</a></footer>
+</body>
+</html>
