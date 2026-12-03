@@ -64,11 +64,11 @@
   .tpanel label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
   .tpanel label .v{margin-left:auto;color:var(--ink);font:12px ui-monospace,Menlo,monospace}
   .tpanel input[type=range]{flex:1;accent-color:var(--accent)} .tpanel .chk{gap:7px}
-  .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:18px;min-height:0}
+  .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 18px 0;min-height:0}
   .frame{position:relative;aspect-ratio:3/4;height:min(80vh,120vw);max-height:100%;max-width:100%;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.5),0 0 0 1px var(--line)}
   svg{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
   svg.pan{cursor:grab}
-  .hint{position:absolute;left:12px;bottom:10px;font-size:11px;color:rgba(255,255,255,.55);background:rgba(0,0,0,.35);padding:3px 8px;border-radius:6px;pointer-events:none;backdrop-filter:blur(2px)}
+  .hint{font-size:11px;line-height:14px;color:var(--dim);pointer-events:none}   /* gap + line = the 18px margin below the card */
   .drawer{max-height:0;overflow:hidden;transition:max-height .2s ease;background:var(--panel);border-top:1px solid var(--line)}
   .drawer.open{max-height:38vh;overflow:auto}
   .drawer pre{margin:0;padding:14px 16px;font:12px/1.5 ui-monospace,Menlo,monospace;color:var(--dim);white-space:pre-wrap;word-break:break-all}
@@ -263,8 +263,8 @@
           <circle id="bc2" r="3" fill="none" stroke="#fff" stroke-width="0.8"></circle>
         </g>
       </svg>
-      <div class="hint" id="hint" data-i18n="hint.main">draw → “Add mark” to commit · scroll or 🔍 to zoom · ✋ to pan · work auto-saves</div>
     </div>
+    <div class="hint" id="hint" data-i18n="hint.main">work auto-saves</div>
   </div>
 
   <div class="drawer" id="drawer"><pre id="svgview"></pre></div>
@@ -356,7 +356,7 @@
     "opt.frame.polaroid":"🖼️ 拍立得","opt.frame.classic":"🖼️ 經典","opt.frame.tape":"🩹 膠帶","opt.frame.dots":"⚪ 圓點","opt.frame.plain":"▫️ 無框",
     "opt.font.round":"Aa · 圓體","opt.font.fun":"Aa · 趣味","opt.font.hand":"Aa · 手寫","opt.font.serif":"Aa · 經典","opt.font.bold":"Aa · 粗體","opt.font.type":"Aa · 打字機",
     "opt.border.none":"▫️ 無邊框","opt.border.line":"▭ 直線","opt.border.rounded":"▢ 圓角","opt.border.double":"▤ 雙線","opt.border.dashed":"┈ 虛線","opt.border.dots":"⋯ 圓點",
-    "hint.main":"作畫後自動儲存 · 捲動或 🔍 縮放 · ✋ 平移",
+    "hint.main":"作畫後自動儲存",
     "foot.templates":"🎨 範本","foot.clear":"🧹 清除此頁","foot.new":"🗑 新卡片","foot.share":"🔗 分享卡片","foot.save":"⬇ 儲存卡片","foot.immortalize":"✨ 永久保存","foot.voice":"🎤 語音",
     "tip.immortalize":"讓這張卡片永恆 — 上鏈鑄造，永遠屬於你","tip.voice":"為卡片錄一段簡短的語音訊息",
     "voice.title":"錄一段語音訊息","voice.hint":"最長 10 秒 — 說聲你好 💛","voice.rec":"錄音","voice.stop":"停止","voice.add":"加入卡片","voice.re":"重新錄製","voice.has":"已附上語音訊息。","voice.remove":"移除","voice.recording":"錄音中… 完成後點停止。","voice.listen":"聽聽看 — 加入卡片，或重新錄製。","voice.denied":"無法使用麥克風 — 請允許麥克風權限。","voice.nomic":"此瀏覽器不支援錄音。",
