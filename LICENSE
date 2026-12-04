@@ -10,8 +10,8 @@ means this file. Third-party components are listed in NOTICE.
          → Apache License 2.0
          Derived from PHAR LAP / MPT. May only be used on the BSV Blockchain.
 
-  •  Application  ·  index.html, make/, open/, chat/, help/, immortalize/index.html,
-         save.php, .cpanel.yml, cards/.htaccess
+  •  Application  ·  index.html, make/, open/, chat/, help/, coming-soon/,
+         immortalize/index.html, save.php, .cpanel.yml, cards/.htaccess
          → Business Source License 1.1
          The nft.gift card-maker application code. Source-available;
          non-production and non-competing use is granted now; converts to the
