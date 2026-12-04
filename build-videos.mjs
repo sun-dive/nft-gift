@@ -1,11 +1,12 @@
 // nft.gift — © 2026 sun-dive — Licensed under the Business Source License 1.1 (see LICENSE).
 // Builds the video pages from videos-src/: a page per video at videos/<name>/, with YouTube's own player, its words and
-// a Make a card button, and the list of them at videos/, newest first. videos/ is rebuilt whole each time.
+// a Make a card button, and the list of them at videos/, newest first. A video's page is made once, when the video is
+// new; a page already made is left as it is (to make one again, delete its folder first). The list is made each time.
 // A video is one file, videos-src/<name>.md: its details between two +++ lines (key = "text", or date = 2026-12-04),
 // then its words in Markdown (paragraphs, ## headings, lists, **bold**, *italic*, [links](https://...)). Its picture,
 // in videos-src/ too, is the list's, a shared link's and Google's picture of the video.
 //   node build-videos.mjs
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -157,9 +158,11 @@ ${body}
 const videos = readdirSync(SRC).filter(f => f.endsWith('.md')).sort().map(read)
   .sort((a, b) => b.date.localeCompare(a.date) || a.name.localeCompare(b.name))
 if (!videos.length) refuse('videos-src/', 'there is no video in it yet (a <name>.md file)')
-rmSync(OUT, { recursive: true, force: true })
 
+const made = []
 for (const v of videos) {
+  if (existsSync(join(OUT, v.name, 'index.html'))) continue
+  made.push(v.name)
   const url = `${SITE}/videos/${v.name}/`, image = url + encodeURI(v.image)
   mkdirSync(join(OUT, v.name), { recursive: true })
   copyFileSync(join(SRC, v.image), join(OUT, v.name, v.image))
@@ -189,4 +192,4 @@ ${videos.map(v => `      <li><a href="${v.name}/"><img src="${v.name}/${encodeUR
         <p>${esc(v.description)}</p><time datetime="${v.date}">${day(v.date)}</time></li>`).join('\n')}
     </ul>`,
 }))
-console.log(`✓ built videos/: ${videos.length} video${videos.length === 1 ? '' : 's'}, newest ${newest.name}`)
+console.log(`✓ ${made.length ? 'new: ' + made.join(', ') : 'no new video'}; the list has ${videos.length}, newest ${newest.name}`)
