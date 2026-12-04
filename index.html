@@ -30,6 +30,9 @@
   .logo b{color:var(--coral)}
   header nav a{text-decoration:none;color:var(--dim);font-weight:700;font-size:15px;padding:8px 12px;border-radius:11px}
   header nav a:hover{color:var(--ink);background:var(--card)}
+  .logo,header nav a{white-space:nowrap}
+  /* too narrow for the menu beside the logo: it takes a row of its own, wrapping between links */
+  @media (max-width:720px){header{flex-wrap:wrap;row-gap:4px} header nav{width:100%;display:flex;flex-wrap:wrap;margin-left:-12px}}
   .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,60px);align-items:center;
     max-width:1080px;margin:0 auto;padding:clamp(24px,6vw,64px) clamp(16px,5vw,44px) 40px}
   .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:800;color:var(--gold);margin:0 0 14px}
@@ -85,7 +88,7 @@
 <body>
   <header>
     <a class="logo" href="./">🎁 nft<b>.gift</b></a>
-    <nav><a href="help/">How it works</a> <a href="coming-soon/">✨ Immortalize</a> <a href="chat/">💬 Private chat</a></nav>
+    <nav><a href="help/">How it works</a> <a href="videos/">🎬 Videos</a> <a href="coming-soon/">✨ Immortalize</a> <a href="chat/">💬 Private chat</a></nav>
   </header>
 
   <main class="hero">

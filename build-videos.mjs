@@ -86,6 +86,9 @@ const STYLE = `
   header{display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,5vw,44px)}
   .logo{font-weight:800;font-size:22px;text-decoration:none;color:inherit} .logo b{color:var(--coral)}
   header nav a{text-decoration:none;color:#fff;font-weight:800;font-size:15px;padding:9px 16px;border-radius:12px;background:var(--coral);border:2px solid color-mix(in srgb,var(--coral) 60%,#000)}
+  header nav{display:flex;align-items:center;gap:4px} header nav a.quiet{color:var(--dim);font-weight:700;background:none;border-color:transparent}
+  .logo,header nav a{white-space:nowrap}
+  @media (max-width:400px){.logo{font-size:20px} header nav a{font-size:14px;padding:8px 14px} header nav a.quiet{padding:8px 8px}}
   main{max-width:760px;margin:0 auto;padding:12px clamp(16px,5vw,44px) 64px}
   h1{font-size:clamp(30px,5.5vw,44px);line-height:1.15;margin:10px 0 8px;letter-spacing:-.02em}
   .sub{color:var(--dim);font-size:18px;margin:0 0 22px;font-weight:600}
@@ -145,7 +148,7 @@ ${date ? `<meta property="article:published_time" content="${date}">\n` : ''}<me
 <body>
   <header>
     <a class="logo" href="${up}">🎁 nft<b>.gift</b></a>
-    <nav><a href="${up}make/">🖍️ Make a card</a></nav>
+    <nav><a class="quiet" href="${up}videos/">🎬 Videos</a> <a href="${up}make/">🖍️ Make a card</a></nav>
   </header>
   <main>
 ${body}
