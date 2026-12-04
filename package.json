@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "nft.gift — the card maker. Only the immortalize/ wallet needs a build; the editor is plain static HTML/JS.",
+  "description": "nft.gift — the card maker. The immortalize/ wallet and the videos/ pages are built; the editor is plain static HTML/JS.",
   "scripts": {
-    "build:wallet": "node build-wallet.mjs"
+    "build:wallet": "node build-wallet.mjs",
+    "build:videos": "node build-videos.mjs"
   },
   "dependencies": {
     "@bsv/sdk": "^2.1.4"
