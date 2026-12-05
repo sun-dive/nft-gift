@@ -642,6 +642,7 @@
   const growText=()=>{ const ti=$("textInput"); ti.style.height="auto"; ti.style.height=ti.scrollHeight+"px"; };
   const startText=(e,p)=>{ textPt=p; const ti=$("textInput"); ti.value=""; ti.style.display="block"; ti.style.height="auto";
     ti.style.left=e.clientX+"px"; ti.style.top=e.clientY+"px"; ti.style.color=color; ti.style.fontFamily=fontStack();
+    ti.style.background=bgColor();   // the card's own colour behind the letters, so any colour can be read as it is typed
     setTimeout(()=>{ ti.focus(); growText(); },0); };
   const placeText=()=>{ const ti=$("textInput"), raw=ti.value.replace(/\s+$/,"").replace(/^\n+/,""); ti.style.display="none";
     if(!raw.trim()||!textPt){ textPt=null; return; }
