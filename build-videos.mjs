@@ -153,7 +153,7 @@ ${date ? `<meta property="article:published_time" content="${date}">\n` : ''}<me
   <main>
 ${body}
   </main>
-  <footer>🌿 Owned, not claimed. · <a href="${up}">nft.gift</a> · <a href="${up}videos/">Videos</a></footer>
+  <footer>🌿 Made by you, for someone you love. · <a href="${up}">nft.gift</a> · <a href="${up}videos/">Videos</a> · <a href="${up}privacy/">Privacy</a></footer>
 </body>
 </html>
 `
