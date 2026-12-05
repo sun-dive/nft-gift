@@ -43,9 +43,10 @@
   .tmplbox{position:relative;background:var(--panel);color:var(--ink);border:2px solid var(--line);border-radius:20px;padding:22px 22px 26px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5)}
   .tmplbox h3{margin:2px 0 2px;font-size:22px;text-align:center} .tmplbox p{color:var(--dim);text-align:center;margin:0 0 16px;font-size:14px}
   .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:10px;max-height:60vh;overflow:auto}
-  .tcard{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 6px;border:2px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--ink);font-weight:700;font-size:12px;cursor:pointer;text-align:center}
+  .tcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:12px 6px;border:2px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--ink);font-weight:700;font-size:12px;cursor:pointer;text-align:center}
   .tcard:hover{border-color:var(--accent);transform:translateY(-2px)}
   .tcard .tchip{font-size:30px;line-height:1}
+  .tcard .tpic{width:60px;height:80px;border-radius:6px;display:block}
   button.tool,select,button.act{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:7px 9px;font-size:14px;cursor:pointer;line-height:1}
   button.tool{min-width:36px}
   button.tool.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--panel2));color:#fff}
@@ -924,7 +925,9 @@
     const sealed=nContrib>=CAP; $("commit").disabled=sealed||!active.children.length; $("stSeal").textContent=sealed?" · SEALED ✔":""; if(sealed) $("commit").textContent="● Sealed"; renderSource(); };
 
   // ── Templates: occasion starter cards (a template = a saved card → load, then personalise) ──
+  // card:true = a whole card, kept as the editor keeps a card on the device, in templates/<id>.json
   const TEMPLATES=[
+    {id:"gift",chip:"🎁",label:"Gift",card:true},
     {id:"birthday",chip:"🎂",label:"Birthday",bg:"#1a1030",ink:"#ffd166",emoji:"🎂",front:"Happy Birthday!",inside:"Wishing you a wonderful day\nand a year full of joy 🎉",font:"fun",border:"dots"},
     {id:"christmas",chip:"🎄",label:"Christmas",bg:"#0c2a1c",ink:"#ffd27f",emoji:"🎄",front:"Merry Christmas",inside:"Warmth, peace & joy\nthis holiday season ❄️",font:"serif",border:"line"},
     {id:"getwell",chip:"💐",label:"Get Well",bg:"#12233a",ink:"#7fe0c8",emoji:"💐",front:"Get Well Soon",inside:"Thinking of you —\nrest up & feel better soon 💛",font:"hand",border:"rounded"},
@@ -942,6 +945,7 @@
   ];
   // Traditional-Chinese template messages (label / front / inside) — one map per added language
   const TMPL_ZH={
+    gift:{label:"禮物"},
     birthday:{label:"生日",front:"生日快樂！",inside:"祝你有美好的一天\n和充滿喜悅的一年 🎉"},
     christmas:{label:"聖誕",front:"聖誕快樂",inside:"願這個佳節\n溫暖、平安、喜樂 ❄️"},
     getwell:{label:"早日康復",front:"早日康復",inside:"掛念著你 —\n好好休息，快點好起來 💛"},
@@ -970,7 +974,21 @@
     g.appendChild(_bd(30,Object.assign({fill:"none",stroke:col},at), style==="rounded"?"30":null));
     if(style==="double") g.appendChild(_bd(42,{fill:"none",stroke:col,"stroke-width":"2"})); return g; };
   const _ser=els=>{ const tmp=document.createElementNS(SVGNS,"g"); els.forEach(e=>e&&tmp.appendChild(e)); return tmp.innerHTML; };
-  const useTemplate=x=>{ cardBg=x.bg; const m=tmplText(x);
+  // a card template is fetched once, when first wanted
+  const cardTmpl={};
+  const getCardTmpl=id=>cardTmpl[id]||(cardTmpl[id]=fetch("templates/"+encodeURIComponent(id)+".json")
+    .then(r=>r.ok?r.json():Promise.reject()).catch(e=>{ delete cardTmpl[id]; throw e; }));
+  const useCardTemplate=x=>getCardTmpl(x.id).then(s=>{ clearSel();
+    if(s.t&&THEMES[s.t]) themeName=s.t; cardBg=s.bg||null; cardAudio=null;
+    panels.front=s.pn.front||""; panels.inside=s.pn.inside||""; panels.back=s.pn.back||"";
+    panel="front"; active.innerHTML=panels.front; committed.innerHTML=""; ensureLayers(); undone=[];
+    applyTheme(); renderPanelTabs(); save(); refresh(); voiceUI(); $("tmplOverlay").hidden=true; }).catch(()=>{});
+  // its button shows its front, drawn small, once the window is open
+  const drawCardTmpl=(x,b)=>getCardTmpl(x.id).then(s=>{ if(!b.isConnected||b.querySelector(".tpic")) return;
+    const pic=document.createElementNS(SVGNS,"svg"); pic.setAttribute("viewBox",`0 0 ${CW} ${CH}`); pic.setAttribute("class","tpic"); pic.setAttribute("aria-hidden","true");
+    pic.innerHTML=s.pn.front||""; pic.insertBefore(_rc(0,0,CW,CH,{fill:s.bg||(THEMES[s.t]||THEMES[themeName]).bg}),pic.firstChild);
+    b.firstChild.replaceWith(pic); }).catch(()=>{});
+  const useTemplate=x=>{ if(x.card) return useCardTemplate(x); cardBg=x.bg; const m=tmplText(x);
     panels.front =_ser([ _tb(x.border,x.ink), _te(x.emoji,375,355,205), _tt(m.front,375,610,64,x.ink,x.font) ]);
     panels.inside=_ser([ _tb(x.border,x.ink), _tt(m.inside,375,490,48,x.ink,x.font), _te("💛",375,780,64) ]);
     panels.back  =_ser([ _tb(x.border,x.ink) ]);
@@ -978,9 +996,10 @@
   const renderTmplGrid=()=>{ const grid=$("tmplGrid"); if(!grid) return; grid.innerHTML="";
     TEMPLATES.forEach(x=>{ const b=document.createElement("button"); b.className="tcard"; b.type="button";
       b.innerHTML='<span class="tchip">'+x.chip+'</span><span></span>'; b.lastChild.textContent=tmplText(x).label;
-      b.onclick=()=>useTemplate(x); grid.appendChild(b); }); };
+      b.onclick=()=>useTemplate(x); grid.appendChild(b); if(x.card&&!$("tmplOverlay").hidden) drawCardTmpl(x,b); }); };
   renderTmplGrid();
-  $("tmplBtn").onclick=()=>{ $("tmplOverlay").hidden=false; };
+  $("tmplBtn").onclick=()=>{ $("tmplOverlay").hidden=false;
+    TEMPLATES.forEach((x,i)=>{ if(x.card) drawCardTmpl(x,$("tmplGrid").children[i]); }); };
   $("tmplClose").onclick=()=>{ $("tmplOverlay").hidden=true; };
   $("tmplOverlay").onclick=e=>{ if(e.target===$("tmplOverlay")) $("tmplOverlay").hidden=true; };
 
@@ -1014,6 +1033,10 @@
 
   { const ls=$("langSel"); if(ls){ ls.value=lang; ls.onchange=()=>setLang(ls.value); } }
   load(); ensureLayers(); renderLayerTabs(); voiceUI(); applyLang(); renderPanelTabs(); applyTheme(); setColor(color); applyView(); refresh();
+  // a link to a template (?t=<id>) opens the editor on it; the address drops it, so a reload keeps the visitor's changes
+  { const id=new URLSearchParams(location.search).get("t"), x=id&&TEMPLATES.find(x=>x.id===id);
+    if(id) history.replaceState(null,"",location.pathname+location.hash);
+    if(x) useTemplate(x); }
 })();
 </script>
 </body>
