@@ -1033,10 +1033,11 @@
 
   { const ls=$("langSel"); if(ls){ ls.value=lang; ls.onchange=()=>setLang(ls.value); } }
   load(); ensureLayers(); renderLayerTabs(); voiceUI(); applyLang(); renderPanelTabs(); applyTheme(); setColor(color); applyView(); refresh();
-  // a link to a template (?t=<id>) opens the editor on it; the address drops it, so a reload keeps the visitor's changes
-  { const id=new URLSearchParams(location.search).get("t"), x=id&&TEMPLATES.find(x=>x.id===id);
-    if(id) history.replaceState(null,"",location.pathname+location.hash);
-    if(x) useTemplate(x); }
+  // a link to a template (?t=<id>) opens the editor on it; ?t alone, or a name it doesn't know, opens the Templates
+  // window. The address drops it, so a reload keeps the visitor's changes
+  { const P=new URLSearchParams(location.search);
+    if(P.has("t")){ const x=TEMPLATES.find(x=>x.id===P.get("t")); history.replaceState(null,"",location.pathname+location.hash);
+      if(x) useTemplate(x); else $("tmplBtn").click(); } }
 })();
 </script>
 </body>
