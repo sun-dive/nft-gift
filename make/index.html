@@ -927,6 +927,7 @@
   // ── Templates: occasion starter cards (a template = a saved card → load, then personalise) ──
   // card:true = a whole card, kept as the editor keeps a card on the device, in templates/<id>.json
   const TEMPLATES=[
+    {id:"tree",chip:"🎄",label:"Christmas Tree",card:true},
     {id:"gift",chip:"🎁",label:"Gift",card:true},
     {id:"birthday",chip:"🎂",label:"Birthday",bg:"#1a1030",ink:"#ffd166",emoji:"🎂",front:"Happy Birthday!",inside:"Wishing you a wonderful day\nand a year full of joy 🎉",font:"fun",border:"dots"},
     {id:"christmas",chip:"🎄",label:"Christmas",bg:"#0c2a1c",ink:"#ffd27f",emoji:"🎄",front:"Merry Christmas",inside:"Warmth, peace & joy\nthis holiday season ❄️",font:"serif",border:"line"},
@@ -945,6 +946,7 @@
   ];
   // Traditional-Chinese template messages (label / front / inside) — one map per added language
   const TMPL_ZH={
+    tree:{label:"聖誕樹"},
     gift:{label:"禮物"},
     birthday:{label:"生日",front:"生日快樂！",inside:"祝你有美好的一天\n和充滿喜悅的一年 🎉"},
     christmas:{label:"聖誕",front:"聖誕快樂",inside:"願這個佳節\n溫暖、平安、喜樂 ❄️"},
