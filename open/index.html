@@ -36,7 +36,9 @@
   .stage{perspective:2000px;display:flex;align-items:center;justify-content:center;width:100%;flex:1;min-height:0}
   .book{position:relative;aspect-ratio:3/4;height:min(72vh,116vw);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.25,1)}
   .book.open{transform:translateX(26%)}
-  .leaf,.cover{position:absolute;inset:0;border-radius:9px;overflow:hidden;box-shadow:0 16px 46px rgba(0,0,0,.32)}
+  @media (max-aspect-ratio:1/1){.book.open{transform:none}}   /* a tall screen has no room for the open spread: the inside stays centred */
+  .leaf,.cover{position:absolute;inset:0;border-radius:9px;box-shadow:0 16px 46px rgba(0,0,0,.32)}
+  .leaf{overflow:hidden}   /* not the cover: clipping would flatten its 3D, and its front would show through when it opens */
   .cover{transform-origin:left center;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.3,.7,.25,1);cursor:pointer}
   .book.open .cover{transform:rotateY(-160deg)}
   .cover .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:9px;overflow:hidden}
